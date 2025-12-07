@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corepay Tool</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary-color: #ec4899;
+            --secondary-light: #f472b6;
+            --secondary-dark: #db2777;
+            --accent-color: #06b6d4;
+            --accent-light: #22d3ee;
+            --success-color: #10b981;
+            --success-light: #34d399;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-primary: #0f0f23;
+            --bg-secondary: #1a1a2e;
+            --bg-tertiary: #16213e;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-card-hover: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-light: #71717a;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-bg: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--gradient-bg);
+            min-height: 100vh;
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.15) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 12px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header h1 i {
+            background: var(--gradient-secondary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .mobile-tabs {
+            display: flex;
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 3px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+        }
+
+        .tab-btn i {
+            font-size: 1rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .input-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-card h3 i {
+            background: var(--gradient-accent);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.2rem;
+        }
+
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        .number-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .number-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: var(--bg-tertiary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .number-input::placeholder {
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        textarea.number-input {
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+        }
+
+        .range-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .range-inputs .range-separator {
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 6px;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .generate-btn {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+        }
+
+        .generate-btn:active {
+            transform: scale(0.98);
+        }
+
+        .add-btn {
+            background: var(--gradient-secondary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(236, 72, 153, 0.25);
+        }
+
+        .add-btn:active {
+            transform: scale(0.98);
+        }
+
+        .numbers-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 250px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+        }
+
+        .section-title i {
+            background: var(--gradient-accent);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.2rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .count-badge {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .header-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 7px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: white;
+        }
+
+        .copy-all-btn {
+            background: var(--gradient-accent);
+            box-shadow: 0 2px 8px rgba(6, 182, 212, 0.25);
+        }
+
+        .clear-all-btn {
+            background: var(--gradient-secondary);
+            box-shadow: 0 2px 8px rgba(236, 72, 153, 0.25);
+        }
+
+        .numbers-list {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .numbers-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .numbers-list::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+            border-radius: 4px;
+        }
+
+        .numbers-list::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 4px;
+        }
+
+        .number-item {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .number-item:active {
+            transform: scale(0.98);
+        }
+
+        .number-item.selected {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        .number-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .number-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: white;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+        }
+
+        .number-item.selected .number-icon {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .number-text {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            word-break: break-all;
+        }
+
+        .number-item.selected .number-text {
+            color: white;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .action-btn-item {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: white;
+        }
+
+        .copy-btn {
+            background: var(--gradient-accent);
+            box-shadow: 0 2px 8px rgba(6, 182, 212, 0.25);
+        }
+
+        .remove-btn {
+            background: var(--gradient-secondary);
+            box-shadow: 0 2px 8px rgba(236, 72, 153, 0.25);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            opacity: 0.6;
+            background: var(--gradient-accent);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state p:last-child {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            left: 20px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--primary-color);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            pointer-events: all;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            border-left-color: var(--success-color);
+        }
+
+        .toast.warning {
+            border-left-color: var(--warning-color);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger-color);
+        }
+
+        /* Desktop Styles */
+        @media (min-width: 992px) {
+            .mobile-tabs {
+                display: none;
+            }
+            
+            .content-wrapper {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            
+            .tab-content {
+                display: flex !important;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header h1 i {
+                font-size: 2.5rem;
+            }
+            
+            .input-card {
+                padding: 18px;
+            }
+            
+            .input-card h3 {
+                font-size: 1.2rem;
+            }
+            
+            .range-inputs {
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .range-inputs .range-separator {
+                padding: 6px 10px;
+                min-width: 35px;
+            }
+            
+            .numbers-section {
+                padding: 18px;
+            }
+            
+            .section-title {
+                font-size: 1.2rem;
+            }
+            
+            .number-item {
+                padding: 14px 16px;
+            }
+            
+            .number-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 1.1rem;
+            }
+            
+            .number-text {
+                font-size: 1rem;
+            }
+            
+            .action-btn-item {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            
+            .empty-state {
+                padding: 40px 20px;
+            }
+            
+            .empty-state i {
+                font-size: 3rem;
+            }
+            
+            .empty-state p {
+                font-size: 1.1rem;
+            }
+            
+            .toast-container {
+                left: auto;
+                right: 20px;
+                bottom: 20px;
+            }
+            
+            .toast {
+                min-width: 300px;
+                padding: 14px 18px;
+            }
+        }
+
+        /* Small mobile adjustments */
+        @media (max-width: 576px) {
+            .header {
+                padding: 12px 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .header h1 i {
+                font-size: 1.8rem;
+            }
+            
+            .main-container {
+                padding: 8px;
+            }
+            
+            .tab-btn {
+                font-size: 0.8rem;
+                padding: 8px;
+            }
+            
+            .tab-btn i {
+                font-size: 0.9rem;
+            }
+            
+            .input-card, .numbers-section {
+                padding: 12px;
+            }
+            
+            .number-item {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+            
+            .item-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .action-btn-item {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .number-item:hover {
+                transform: none;
+            }
+            
+            .action-btn:hover {
+                transform: none;
+            }
+            
+            .header-btn:hover {
+                transform: none;
+            }
+            
+            .action-btn-item:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <h1><i class="bi bi-telephone-fill"></i> Corepay Tool</h1>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Mobile Tabs -->
+            <div class="mobile-tabs">
+                <button class="tab-btn active" data-tab="generate">
+                    <i class="bi bi-magic"></i>
+                    <span>Generate</span>
+                </button>
+                <button class="tab-btn" data-tab="all">
+                    <i class="bi bi-list-ul"></i>
+                    <span>All Numbers</span>
+                </button>
+                <button class="tab-btn" data-tab="selected">
+                    <i class="bi bi-funnel-fill"></i>
+                    <span>Selected</span>
+                </button>
+            </div>
+
+            <!-- Generate Tab -->
+            <div class="tab-content active" id="generate-tab">
+                <div class="input-card">
+                    <h3>
+                        <i class="bi bi-list-ol"></i> Generate Serial Numbers
+                    </h3>
+                    <div class="range-inputs">
+                        <input type="text" class="number-input" id="startRange" placeholder="Start (e.g., +50361452621)">
+                        <div class="range-separator">to</div>
+                        <input type="text" class="number-input" id="endRange" placeholder="End (e.g., +50361452699)">
+                    </div>
+                    <button class="action-btn generate-btn" id="generateBtn">
+                        <i class="bi bi-magic"></i> Generate Range
+                    </button>
+                </div>
+
+                <div class="input-card">
+                    <h3>
+                        <i class="bi bi-plus-circle-fill"></i> Input Number
+                    </h3>
+                    <div class="input-group">
+                        <textarea class="number-input" id="multipleNumbersInput" placeholder="Paste numbers here (one per line)" rows="4"></textarea>
+                    </div>
+                    <button class="action-btn add-btn" id="addMultipleBtn">
+                        <i class="bi bi-plus-circle-fill"></i> Add Numbers
+                    </button>
+                </div>
+            </div>
+
+            <!-- All Numbers Tab -->
+            <div class="tab-content" id="all-tab">
+                <div class="numbers-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="bi bi-list-ul"></i> All Numbers
+                        </h2>
+                        <div class="header-actions">
+                            <span class="count-badge" id="allCount">0</span>
+                            <button class="header-btn copy-all-btn" id="copyAllBtn">
+                                <i class="bi bi-clipboard2-fill"></i> Copy
+                            </button>
+                            <button class="header-btn clear-all-btn" id="clearAllBtn">
+                                <i class="bi bi-trash3-fill"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                    <div class="numbers-list" id="allNumbersList">
+                        <div class="empty-state">
+                            <i class="bi bi-inbox"></i>
+                            <p>No numbers available</p>
+                            <p>Generate numbers using the form above</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Numbers Tab -->
+            <div class="tab-content" id="selected-tab">
+                <div class="numbers-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="bi bi-funnel-fill"></i> Selected Numbers
+                        </h2>
+                        <div class="header-actions">
+                            <span class="count-badge" id="selectedCount">0</span>
+                            <button class="header-btn copy-all-btn" id="copySelectedBtn">
+                                <i class="bi bi-clipboard2-fill"></i> Copy
+                            </button>
+                            <button class="header-btn clear-all-btn" id="clearSelectedBtn">
+                                <i class="bi bi-trash3-fill"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                    <div class="numbers-list" id="selectedNumbersList">
+                        <div class="empty-state">
+                            <i class="bi bi-inbox"></i>
+                            <p>No numbers selected yet</p>
+                            <p>Tap on numbers to select them</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Data storage
+        let allNumbers = [];
+        let selectedNumbers = [];
+
+        // Mobile tab functionality
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.getAttribute('data-tab');
+                
+                // Update button states
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Update content visibility
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabName}-tab`) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Render all numbers
+        function renderAllNumbers() {
+            const container = document.getElementById('allNumbersList');
+            
+            if (allNumbers.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="bi bi-inbox"></i>
+                        <p>No numbers available</p>
+                        <p>Generate numbers using the form above</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = '';
+                allNumbers.forEach(number => {
+                    const item = createNumberItem(number, 'all');
+                    container.appendChild(item);
+                });
+            }
+            
+            document.getElementById('allCount').textContent = allNumbers.length;
+        }
+
+        // Render selected numbers
+        function renderSelectedNumbers() {
+            const container = document.getElementById('selectedNumbersList');
+            
+            if (selectedNumbers.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="bi bi-inbox"></i>
+                        <p>No numbers selected yet</p>
+                        <p>Tap on numbers to select them</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = '';
+                selectedNumbers.forEach(number => {
+                    const item = createNumberItem(number, 'selected');
+                    container.appendChild(item);
+                });
+            }
+            
+            document.getElementById('selectedCount').textContent = selectedNumbers.length;
+        }
+
+        // Create number item element
+        function createNumberItem(number, section) {
+            const item = document.createElement('div');
+            item.className = 'number-item';
+            item.dataset.number = number;
+            
+            if (section === 'all') {
+                item.innerHTML = `
+                    <div class="number-info">
+                        <div class="number-icon">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <span class="number-text">${number}</span>
+                    </div>
+                    <div class="item-actions">
+                        <button class="action-btn-item copy-btn" data-action="copy" data-number="${number}">
+                            <i class="bi bi-clipboard"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                `;
+                
+                // Add click event to the entire item for selection
+                item.addEventListener('click', function(e) {
+                    if (!e.target.closest('.action-btn-item')) {
+                        selectNumber(number);
+                    }
+                });
+            } else {
+                item.innerHTML = `
+                    <div class="number-info">
+                        <div class="number-icon">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <span class="number-text">${number}</span>
+                    </div>
+                    <div class="item-actions">
+                        <button class="action-btn-item copy-btn" data-action="copy" data-number="${number}">
+                            <i class="bi bi-clipboard"></i>
+                            <span>Copy</span>
+                        </button>
+                        <button class="action-btn-item remove-btn" data-action="remove">
+                            <i class="bi bi-x-circle-fill"></i>
+                            <span>Remove</span>
+                        </button>
+                    </div>
+                `;
+            }
+            
+            // Add click events to buttons
+            const buttons = item.querySelectorAll('.action-btn-item');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const btnAction = this.dataset.action;
+                    
+                    if (btnAction === 'copy') {
+                        copyToClipboard(number);
+                    } else if (btnAction === 'remove') {
+                        removeNumber(number);
+                    }
+                });
+            });
+            
+            return item;
+        }
+
+        // Select number
+        function selectNumber(number) {
+            if (!selectedNumbers.includes(number)) {
+                selectedNumbers.push(number);
+                allNumbers = allNumbers.filter(n => n !== number);
+                
+                renderAllNumbers();
+                renderSelectedNumbers();
+                showToast(`Selected: ${number}`, 'success');
+                
+                // Switch to selected tab on mobile
+                if (window.innerWidth < 992) {
+                    document.querySelector('[data-tab="selected"]').click();
+                }
+            }
+        }
+
+        // Remove number
+        function removeNumber(number) {
+            if (selectedNumbers.includes(number)) {
+                selectedNumbers = selectedNumbers.filter(n => n !== number);
+                allNumbers.push(number);
+                allNumbers.sort();
+                
+                renderAllNumbers();
+                renderSelectedNumbers();
+                showToast(`Removed: ${number}`, 'warning');
+            }
+        }
+
+        // Add multiple numbers
+        document.getElementById('addMultipleBtn').addEventListener('click', function() {
+            const input = document.getElementById('multipleNumbersInput');
+            const numbersText = input.value.trim();
+            
+            if (numbersText) {
+                const numbers = numbersText.split('\n')
+                    .map(num => num.trim())
+                    .filter(num => num.length > 0);
+                
+                if (numbers.length > 0) {
+                    let addedCount = 0;
+                    let duplicateCount = 0;
+                    
+                    numbers.forEach(number => {
+                        if (!allNumbers.includes(number) && !selectedNumbers.includes(number)) {
+                            allNumbers.push(number);
+                            addedCount++;
+                        } else {
+                            duplicateCount++;
+                        }
+                    });
+                    
+                    if (addedCount > 0) {
+                        allNumbers.sort();
+                        renderAllNumbers();
+                        input.value = '';
+                        showToast(`Added ${addedCount} numbers`, 'success');
+                        
+                        // Switch to all numbers tab on mobile
+                        if (window.innerWidth < 992) {
+                            document.querySelector('[data-tab="all"]').click();
+                        }
+                    }
+                    
+                    if (duplicateCount > 0) {
+                        showToast(`${duplicateCount} duplicates skipped`, 'warning');
+                    }
+                } else {
+                    showToast('Please enter valid numbers', 'error');
+                }
+            } else {
+                showToast('Please enter some numbers', 'error');
+            }
+        });
+
+        // Generate range of numbers
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            const startInput = document.getElementById('startRange');
+            const endInput = document.getElementById('endRange');
+            const start = startInput.value.trim();
+            const end = endInput.value.trim();
+            
+            if (start && end) {
+                const generatedNumbers = generateNumberRange(start, end);
+                if (generatedNumbers.length > 0) {
+                    // Add only numbers that don't already exist
+                    const newNumbers = generatedNumbers.filter(n => 
+                        !allNumbers.includes(n) && !selectedNumbers.includes(n)
+                    );
+                    
+                    allNumbers = [...allNumbers, ...newNumbers];
+                    allNumbers.sort();
+                    renderAllNumbers();
+                    
+                    startInput.value = '';
+                    endInput.value = '';
+                    showToast(`Generated ${newNumbers.length} numbers`, 'success');
+                    
+                    // Switch to all numbers tab on mobile
+                    if (window.innerWidth < 992) {
+                        document.querySelector('[data-tab="all"]').click();
+                    }
+                } else {
+                    showToast('Invalid range. Please check your inputs.', 'error');
+                }
+            } else {
+                showToast('Please enter both start and end numbers', 'error');
+            }
+        });
+
+        // Generate number range function
+        function generateNumberRange(start, end) {
+            const numbers = [];
+            
+            // Extract the numeric part
+            const startNum = parseInt(start.replace(/\D/g, ''));
+            const endNum = parseInt(end.replace(/\D/g, ''));
+            const prefix = start.match(/\D+/g)?.[0] || '';
+            
+            if (startNum && endNum && startNum <= endNum) {
+                for (let i = startNum; i <= endNum; i++) {
+                    numbers.push(prefix + i);
+                }
+            }
+            
+            return numbers;
+        }
+
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`Copied: ${text}`, 'success');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast(`Copied: ${text}`, 'success');
+            });
+        }
+
+        // Copy all numbers
+        document.getElementById('copyAllBtn').addEventListener('click', function() {
+            if (allNumbers.length > 0) {
+                const textToCopy = allNumbers.join('\n');
+                copyToClipboard(textToCopy);
+                showToast(`Copied ${allNumbers.length} numbers`, 'success');
+            } else {
+                showToast('No numbers to copy', 'warning');
+            }
+        });
+
+        // Copy selected numbers
+        document.getElementById('copySelectedBtn').addEventListener('click', function() {
+            if (selectedNumbers.length > 0) {
+                const textToCopy = selectedNumbers.join('\n');
+                copyToClipboard(textToCopy);
+                showToast(`Copied ${selectedNumbers.length} numbers`, 'success');
+            } else {
+                showToast('No numbers to copy', 'warning');
+            }
+        });
+
+        // Clear all numbers
+        document.getElementById('clearAllBtn').addEventListener('click', function() {
+            if (allNumbers.length > 0) {
+                const count = allNumbers.length;
+                allNumbers = [];
+                renderAllNumbers();
+                showToast(`Cleared ${count} numbers`, 'warning');
+            } else {
+                showToast('No numbers to clear', 'warning');
+            }
+        });
+
+        // Clear selected numbers
+        document.getElementById('clearSelectedBtn').addEventListener('click', function() {
+            if (selectedNumbers.length > 0) {
+                const count = selectedNumbers.length;
+                allNumbers = [...allNumbers, ...selectedNumbers];
+                allNumbers.sort();
+                selectedNumbers = [];
+                renderAllNumbers();
+                renderSelectedNumbers();
+                showToast(`Cleared ${count} numbers`, 'warning');
+            } else {
+                showToast('No numbers to clear', 'warning');
+            }
+        });
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            let icon = 'bi-info-circle-fill';
+            if (type === 'success') icon = 'bi-check-circle-fill';
+            else if (type === 'warning') icon = 'bi-exclamation-triangle-fill';
+            else if (type === 'error') icon = 'bi-x-circle-fill';
+            
+            toast.innerHTML = `
+                <i class="bi ${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    if (toastContainer.contains(toast)) {
+                        toastContainer.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Allow Ctrl+Enter to add multiple numbers
+        document.getElementById('multipleNumbersInput').addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                document.getElementById('addMultipleBtn').click();
+            }
+        });
+
+        // Initial render
+        renderAllNumbers();
+        renderSelectedNumbers();
+    </script>
+</body>
+</html>
